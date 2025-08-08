@@ -123,7 +123,8 @@ def test_background_correction_methods():
     stats_blend = processor.get_processing_stats(result_blend)
     
     print(f"   Method: {stats_blend['background_config']['method']}")
-    print(f"   Feather edges: {stats_blend['background_config']['feather_edges']}")
+    print(f"   Feather edges: {stats_blend['background_config'].get('feather_edges', True)}")
+    print(f"   Blur radius: {stats_blend['background_config'].get('blur_radius', 5)}")
     
     return test_image, result_subtract, result_replace, result_blend
 

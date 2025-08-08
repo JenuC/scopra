@@ -28,20 +28,65 @@ A comprehensive image processing system that provides white balancing and backgr
 
 ## Installation
 
+### Option 1: Automatic Installation (Recommended)
+
 1. Clone the repository:
 ```bash
 git clone <repository-url>
 cd scopra
 ```
 
-2. Install dependencies:
+2. Run the automatic installation script:
+```bash
+python install.py
+```
+
+This script will automatically detect your NumPy version and install compatible packages.
+
+### Option 2: Manual Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd scopra
+```
+
+2. **For NumPy 1.x (recommended for stability):**
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Create a sample configuration:
+3. **For NumPy 2.x (if you need newer NumPy features):**
+```bash
+pip install -r requirements_numpy2.txt
+```
+
+4. Create a sample configuration:
 ```bash
 python main.py --create-config
+```
+
+### Troubleshooting NumPy/OpenCV Compatibility
+
+If you encounter NumPy/OpenCV compatibility issues:
+
+1. **Clean existing installation:**
+```bash
+pip uninstall -y opencv-python opencv-python-headless numpy
+```
+
+2. **Install compatible versions:**
+```bash
+# For NumPy 1.x
+pip install numpy==1.24.3 opencv-python==4.9.0.80
+
+# For NumPy 2.x
+pip install numpy>=2.0.0 opencv-python-headless==4.9.0.80
+```
+
+3. **Test the installation:**
+```bash
+python -c "import numpy; import cv2; print('Installation successful!')"
 ```
 
 ## Quick Start

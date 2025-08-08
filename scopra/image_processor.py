@@ -249,7 +249,9 @@ class ImageProcessor:
             'background_config': {
                 'method': self.background_config.method,
                 'background_color': self.background_config.background_color,
-                'threshold': self.background_config.threshold
+                'threshold': self.background_config.threshold,
+                'blur_radius': self.background_config.blur_radius,
+                'feather_edges': self.background_config.feather_edges
             }
         }
         return stats 
